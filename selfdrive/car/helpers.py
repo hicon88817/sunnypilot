@@ -36,12 +36,16 @@ def asdictref(obj) -> dict[str, Any]:
 
 
 def convert_to_capnp(struct: structs.CarParamsSP | structs.CarStateSP) -> capnp.lib.capnp._DynamicStructBuilder:
-  struct_dict = asdictref(struct)
-
   if isinstance(struct, structs.CarParamsSP):
-    struct_capnp = custom.CarParamsSP.new_message(**struct_dict)
+    struct_capnp = custom.CarParamsSP.new_message()
+    struct_capnp.flags = struct.flags
+    struct_capnp.safetyParam = struct.safetyParam
+    struct_capnp.pcmCruiseSpeed = struct.pcmCruiseSpeed
+    struct_capnp.intelligentCruiseButtonManagementAvailable = struct.intelligentCruiseButtonManagementAvailable
+    struct_capnp.enableGasInterceptor = struct.enableGasInterceptor
   elif isinstance(struct, structs.CarStateSP):
-    struct_capnp = custom.CarStateSP.new_message(**struct_dict)
+    struct_capnp = custom.CarStateSP.new_message()
+    struct_capnp.speedLimit = struct.speedLimit
   else:
     raise ValueError(f"Unsupported struct type: {type(struct)}")
 
